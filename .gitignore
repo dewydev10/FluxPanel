@@ -1,0 +1,11 @@
+/config.php
+/storage/*.db
+/storage/node.pid
+/storage/node-servers.json
+/storage/sessions/*
+/storage/servers/*
+/storage/logs/*
+/storage/cache/*
+/node/config.json
+.env
+*.log

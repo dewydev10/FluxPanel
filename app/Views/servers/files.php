@@ -1,0 +1,2 @@
+<div class="server-header"><div><h1><?= htmlspecialchars($server['name']) ?></h1><div class="uptime">Fájlkezelő</div></div></div>
+<div class="card"><p>Fájlkezelő: a szerver mappája: <code><?= htmlspecialchars($server['install_path'] ?? '') ?></code></p><p style="color:#888;margin-top:0.5rem">SFTP integráció és webes szerkesztő a következő verzióban. Egyelőre SSH/FTP-n keresztül érhető el.</p></div>

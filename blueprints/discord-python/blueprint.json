@@ -1,0 +1,14 @@
+{
+  "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "name": "Discord Python Bot",
+  "description": "Teljesen szerkeszthető Discord.py bot — minden fájl, változó és parancs testreszabható.",
+  "author": "FluxPanel",
+  "builtin": true,
+  "startup": "python3 -m venv venv 2>/dev/null; . venv/bin/activate && pip install -r requirements.txt -q && python bot.py",
+  "variables": [
+    {"name": "DISCORD_TOKEN", "env": "DISCORD_TOKEN", "label": "Discord Bot Token", "default": "", "rules": "required"},
+    {"name": "BOT_PREFIX", "env": "BOT_PREFIX", "label": "Parancs prefix", "default": "!"},
+    {"name": "OWNER_ID", "env": "OWNER_ID", "label": "Tulajdonos Discord ID", "default": ""}
+  ],
+  "config_files": ["bot.py", "requirements.txt", ".env.example"]
+}

@@ -1,0 +1,45 @@
+# FluxPanel — egy parancsos telepítés (fejlesztés / kis szerver)
+# Használat: docker compose up -d
+# Telepítő: http://localhost:8080/install.php
+
+services:
+  panel:
+    image: php:8.2-apache
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    working_dir: /var/www/html
+    environment:
+      APACHE_DOCUMENT_ROOT: /var/www/html/public
+    command: >
+      bash -c "
+        a2enmod rewrite &&
+        sed -ri 's!/var/www/html!$${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf &&
+        sed -ri 's!/var/www/!$${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf &&
+        docker-php-ext-install pdo pdo_mysql pdo_sqlite 2>/dev/null || true &&
+        chown -R www-data:www-data /var/www/html/storage /var/www/html/node 2>/dev/null || true &&
+        chmod -R 775 /var/www/html/storage 2>/dev/null || true &&
+        apache2-foreground
+      "
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mariadb:11
+    environment:
+      MYSQL_ROOT_PASSWORD: fluxroot
+      MYSQL_DATABASE: fluxpanel
+      MYSQL_USER: fluxpanel
+      MYSQL_PASSWORD: fluxpanel
+    volumes:
+      - flux_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  flux_mysql:

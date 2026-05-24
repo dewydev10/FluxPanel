@@ -1,0 +1,14 @@
+{
+  "uuid": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+  "name": "Minecraft Paper",
+  "description": "Paper MC szerver — Java 17+ szükséges a node-on.",
+  "author": "FluxPanel",
+  "builtin": true,
+  "startup": "java -Xms512M -Xmx{{SERVER_MEMORY}}M -jar paper.jar nogui",
+  "variables": [
+    {"name": "SERVER_PORT", "env": "SERVER_PORT", "label": "Port", "default": "25565"},
+    {"name": "SERVER_MEMORY", "env": "SERVER_MEMORY", "label": "RAM (MB)", "default": "1024"},
+    {"name": "MOTD", "env": "MOTD", "label": "MOTD", "default": "FluxPanel Minecraft"}
+  ],
+  "install_script": "curl -o paper.jar https://api.papermc.io/v2/projects/paper/versions/latest/builds/latest/downloads/paper.jar || echo 'Töltsd le manuálisan a paper.jar-t'"
+}
