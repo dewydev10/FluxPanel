@@ -1,0 +1,4 @@
+server-port={{SERVER_PORT}}
+motd={{MOTD}}
+max-players=20
+online-mode=true

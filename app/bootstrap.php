@@ -31,8 +31,13 @@ foreach (['servers', 'logs', 'cache', 'sessions'] as $dir) {
 
 $configFile = FLUX_ROOT . '/config.php';
 if (!is_file($configFile)) {
-    if (php_sapi_name() !== 'cli' && !str_contains($_SERVER['REQUEST_URI'] ?? '', 'install.php')) {
-        header('Location: /install.php');
+    if (php_sapi_name() !== 'cli') {
+        http_response_code(503);
+        header('Content-Type: text/html; charset=utf-8');
+        echo '<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8"><title>FluxPanel</title></head><body style="font-family:sans-serif;background:#0b0b0b;color:#f5f5f5;padding:2rem">';
+        echo '<h1>FluxPanel nincs telepítve</h1>';
+        echo '<p>Futtasd a szerveren: <code style="background:#1a1a1a;padding:0.2rem 0.5rem">bash quick-install.sh</code></p>';
+        echo '</body></html>';
         exit;
     }
 } else {

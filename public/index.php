@@ -8,12 +8,10 @@ use Flux\Core\Auth;
 use Flux\Core\Database;
 use Flux\Core\Router;
 
-if (!is_file(FLUX_ROOT . '/config.php')) {
-    header('Location: /install.php');
+$config = $GLOBALS['flux_config'] ?? null;
+if (!is_array($config)) {
     exit;
 }
-
-$config = require FLUX_ROOT . '/config.php';
 Database::connect($config);
 
 Auth::startSession();

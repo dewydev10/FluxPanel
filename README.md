@@ -1,51 +1,40 @@
 # ⚡ FluxPanel
 
-PHP-alapú játékszerver és Discord bot hosting panel — modern sötét UI, blueprint rendszer, node architektúra.
+PHP-alapú játékszerver és Discord bot hosting panel — blueprint rendszer, node architektúra, sötét UI.
 
-![FluxPanel](https://img.shields.io/badge/PHP-8.1+-777BB4?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+## Telepítés
 
-## Funkciók
+```bash
+curl -sSL https://raw.githubusercontent.com/dewydev10/fluxpanel/main/quick-install.sh | bash
+```
 
-- 🎮 **Minecraft** és egyéb játék hosting (blueprint alapú)
-- 🤖 **Discord Python bot** — beépített, teljesen szerkeszthető
-- 📦 **Blueprint rendszer** — saját szoftver sablonok
-- 🖥️ **Node kezelés** — node1 automatikus felismerés, egyedi domain/IP
-- 📧 **Email** — regisztráció, SMTP támogatás
-- ⏱️ **Uptime** és erőforrás grafikonok
-- 🔧 **Admin** — karbantartás mód, felfüggesztés, DNS konfig
-- 🚀 **Gyors telepítő** — `quick-install.sh` + `install.php`
-
-## Gyors start
+Vagy helyi klónozás után:
 
 ```bash
 git clone https://github.com/dewydev10/fluxpanel.git
 cd fluxpanel
 bash quick-install.sh
-# Böngésző: http://localhost/install.php
-php node/fluxnode.php start
 ```
 
-Részletes útmutató: **[tutorial.MD](tutorial.MD)**
+A telepítő **magyar nyelven** végigvezet: panel URL, admin fiók, adatbázis (SQLite/MySQL), node beállítások. Utána automatikusan elindul a FluxNode daemon.
 
-## Struktúra
+**Web szerver:** állítsd a document root-ot a `public/` mappára (lásd `tutorial.MD`).
 
-```
-fluxpanel/
-├── public/          # Web root
-├── app/             # PHP alkalmazás
-├── node/            # FluxNode daemon
-├── blueprints/      # Szoftver sablonok
-├── database/        # SQL séma
-├── storage/         # Adatok, szerverek
-├── install.php      # Web telepítő (public/)
-└── quick-install.sh
-```
+## Funkciók
+
+- Minecraft és Discord bot hosting (blueprint alapú)
+- Node kezelés, port kiosztás
+- Admin panel, karbantartás mód
+- Email regisztráció (SMTP)
 
 ## Követelmények
 
-PHP 8.1+, PDO, cURL, Nginx/Apache, Linux node (Java/Python opcionális)
+PHP 8.1+, PDO, cURL, Linux, Nginx vagy Apache
+
+## Dokumentáció
+
+- **[tutorial.MD](tutorial.MD)** — használat telepítés után (blueprint, DNS, SMTP)
 
 ## Licenc
 
-MIT — szabad felhasználás és módosítás.
+MIT

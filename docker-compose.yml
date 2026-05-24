@@ -1,6 +1,5 @@
-# FluxPanel — egy parancsos telepítés (fejlesztés / kis szerver)
-# Használat: docker compose up -d
-# Telepítő: http://localhost:8080/install.php
+# FluxPanel — opcionális fejlesztői környezet
+# Használat: docker compose up -d && bash quick-install.sh
 
 services:
   panel:

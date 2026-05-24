@@ -72,7 +72,7 @@ final class Auth
         }
 
         $uri = $_SERVER['REQUEST_URI'] ?? '';
-        if (str_contains($uri, '/admin') || str_contains($uri, '/install.php') || str_contains($uri, '/api/node')) {
+        if (str_contains($uri, '/admin') || str_contains($uri, '/api/node')) {
             return;
         }
 
